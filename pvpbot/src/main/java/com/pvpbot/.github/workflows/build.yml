@@ -1,0 +1,33 @@
+
+name: Build mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: microsoft
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.8.2'
+
+      - name: Build mod
+        working-directory: pvpbot
+        run: gradle build --stacktrace
+
+      - name: Upload mod
+        uses: actions/upload-artifact@v7
+        with:
+          name: pvpbot-jar
+          path: pvpbot/build/libs/*.jar
+          if-no-files-found: error
