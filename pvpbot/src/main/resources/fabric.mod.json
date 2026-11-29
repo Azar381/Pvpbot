@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "pvpbot",
+  "version": "${version}",
+  "name": "PvP Practice Bot",
+  "description": "Summon a sparring bot that attacks and defends. Press Right Ctrl for the menu.",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.pvpbot.PvpBotMod"],
+    "client": ["com.pvpbot.client.PvpBotClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
