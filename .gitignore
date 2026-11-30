@@ -1,0 +1,14 @@
+# Gradle state and generated build output
+.gradle/
+**/.gradle/
+build/
+**/build/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
